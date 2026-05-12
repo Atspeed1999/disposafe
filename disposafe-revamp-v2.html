@@ -1,0 +1,1239 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>Disposafe — Precision medical manufacturing at global scale</title>
+<style>
+  :root {
+    --bg: oklch(99% 0.002 250);
+    --surface: oklch(100% 0 0);
+    --surface-2: oklch(97% 0.005 250);
+    --fg: oklch(18% 0.05 275);
+    --fg-soft: oklch(28% 0.06 275);
+    --muted: oklch(48% 0.04 270);
+    --muted-2: oklch(64% 0.03 265);
+    --border: oklch(91% 0.008 260);
+    --border-strong: oklch(82% 0.012 260);
+    --accent: oklch(58% 0.17 248);
+    --accent-soft: oklch(94% 0.05 248);
+    --ink: oklch(22% 0.13 278);
+    --ink-deep: oklch(18% 0.13 278);
+
+    --font-display: 'Iowan Old Style', 'Charter', 'Newsreader', Georgia, serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', system-ui, sans-serif;
+    --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', 'IBM Plex Mono', Menlo, monospace;
+
+    --container: 1180px;
+    --container-wide: 1360px;
+    --gutter: 24px;
+
+    --radius-s: 6px;
+    --radius-m: 14px;
+    --radius-l: 24px;
+    --radius-pill: 980px;
+
+    --t-fast: 220ms cubic-bezier(.2,.7,.2,1);
+    --t-med: 480ms cubic-bezier(.2,.7,.2,1);
+    --t-slow: 900ms cubic-bezier(.2,.7,.2,1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,h2,h3,h4 { font-family: var(--font-display); font-weight: 500; line-height: 1.04; letter-spacing: -0.02em; color: var(--ink); }
+  h1 { font-size: clamp(56px, 7.4vw, 108px); }
+  h2 { font-size: clamp(40px, 4.6vw, 64px); }
+  h3 { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.12; }
+  h4 { font-size: 19px; line-height: 1.3; font-weight: 600; }
+  p  { color: var(--fg-soft); }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before { content: ''; width: 18px; height: 1px; background: currentColor; display: inline-block; }
+  .eyebrow.no-rule::before { display: none; }
+
+  .lede { font-size: 22px; line-height: 1.45; color: var(--muted); max-width: 60ch; }
+  .meta { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-2); }
+
+  a { color: inherit; text-decoration: none; }
+
+  .container  { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
+  .container.wide { max-width: var(--container-wide); }
+  .section { padding: 140px 0; }
+
+  .nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 100;
+    height: 56px;
+    background: oklch(100% 0 0 / 0.78);
+    backdrop-filter: saturate(180%) blur(22px);
+    -webkit-backdrop-filter: saturate(180%) blur(22px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    height: 100%; display: flex; align-items: center; justify-content: space-between;
+    max-width: var(--container-wide); margin: 0 auto; padding: 0 28px;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--ink);
+  }
+  .brand-logo {
+    height: 26px; width: auto; display: block;
+    image-rendering: -webkit-optimize-contrast;
+  }
+  .brand-logo.lg { height: 36px; }
+  .brand-logo.lock-white {
+    filter: brightness(0) invert(1);
+    opacity: 0.95;
+  }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a { font-size: 13px; font-weight: 500; color: var(--fg-soft); transition: color var(--t-fast); }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    font-size: 13px; font-weight: 500;
+    padding: 8px 16px; border-radius: var(--radius-pill);
+    background: var(--ink); color: oklch(98% 0 0);
+    transition: transform var(--t-fast);
+  }
+  .nav-cta:hover { transform: translateY(-1px); }
+
+  .hero { padding: 180px 0 120px; position: relative; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 80px; align-items: end; }
+  .hero-text .eyebrow { margin-bottom: 28px; }
+  .hero-text h1 { font-weight: 500; margin-bottom: 32px; }
+  .hero-text h1 em { font-style: italic; color: var(--muted); font-weight: 400; }
+  .hero-text .lede { margin-bottom: 40px; max-width: 56ch; }
+  .hero-actions { display: inline-flex; gap: 14px; align-items: center; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 22px; border-radius: var(--radius-pill);
+    font-size: 15px; font-weight: 500; line-height: 1;
+    transition: transform var(--t-fast), background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+    cursor: pointer; border: 1px solid transparent;
+  }
+  .btn-primary { background: var(--ink); color: oklch(98% 0 0); }
+  .btn-primary:hover { background: var(--accent); }
+  .btn-ghost { color: var(--ink); border-color: var(--border-strong); background: transparent; }
+  .btn-ghost:hover { background: var(--surface); border-color: var(--ink); }
+  .btn .arrow { transition: transform var(--t-fast); }
+  .btn:hover .arrow { transform: translateX(3px); }
+
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 4/5;
+    border-radius: var(--radius-l);
+    background:
+      radial-gradient(120% 80% at 20% 0%, oklch(98% 0.01 250) 0%, transparent 60%),
+      linear-gradient(180deg, oklch(96% 0.005 250), oklch(92% 0.006 250));
+    overflow: hidden;
+    box-shadow: 0 40px 80px -40px oklch(20% 0.02 250 / 0.18);
+  }
+  .hero-visual::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, oklch(0% 0 0 / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0% 0 0 / 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at 50% 50%, black 40%, transparent 80%);
+  }
+  .syringe {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-8deg);
+    width: 70%; height: 70%;
+    filter: drop-shadow(0 30px 24px oklch(40% 0.02 250 / 0.18));
+  }
+  .hero-callout {
+    position: absolute;
+    background: oklch(100% 0 0 / 0.82);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-m);
+    padding: 14px 18px;
+    font-size: 12px; line-height: 1.4;
+    box-shadow: 0 6px 24px -8px oklch(20% 0 0 / 0.15);
+    min-width: 180px;
+  }
+  .hero-callout .callout-title {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 4px;
+  }
+  .hero-callout .callout-value { font-weight: 600; color: var(--ink); }
+  .hero-callout .callout-meta { color: var(--muted); font-size: 11px; margin-top: 2px; }
+  .hero-callout.top    { top: 8%;  right: -32px; }
+  .hero-callout.bottom { bottom: 8%; left: -28px; }
+
+  .hero-marquee {
+    margin-top: 90px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .marquee {
+    display: flex; gap: 64px; padding: 22px 0;
+    animation: marquee 40s linear infinite;
+    width: max-content;
+    color: var(--muted);
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
+  }
+  .marquee span { display: inline-flex; align-items: center; gap: 10px; }
+  .marquee .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .stats { background: var(--bg); }
+  .stats-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 64px; gap: 40px; flex-wrap: wrap; }
+  .stats-head h2 { max-width: 14ch; }
+  .stats-head p { max-width: 38ch; color: var(--muted); }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--border-strong);
+  }
+  .stat {
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    padding: 36px 28px 32px;
+    position: relative;
+  }
+  .stat:last-child { border-right: none; }
+  .stat .meta { margin-bottom: 28px; }
+  .stat .figure {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 5vw, 72px);
+    line-height: 1; color: var(--ink); letter-spacing: -0.02em;
+    font-weight: 500; margin-bottom: 12px;
+  }
+  .stat .figure .unit { font-size: 0.42em; color: var(--muted); margin-left: 8px; font-family: var(--font-body); font-weight: 400; }
+  .stat .label { font-size: 14px; color: var(--muted); line-height: 1.4; max-width: 26ch; }
+
+  .manifesto {
+    background: var(--ink);
+    color: oklch(94% 0 0);
+    padding: 160px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .manifesto h2 {
+    color: oklch(98% 0 0);
+    font-size: clamp(40px, 4.6vw, 68px);
+    font-weight: 400;
+    max-width: 22ch;
+    line-height: 1.08;
+  }
+  .manifesto h2 em { color: oklch(78% 0.14 255); font-style: italic; }
+  .manifesto-foot {
+    margin-top: 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+    border-top: 1px solid oklch(28% 0.012 250);
+    padding-top: 32px;
+  }
+  .manifesto-foot .col .meta { color: oklch(70% 0.012 250); }
+  .manifesto-foot .col p { color: oklch(86% 0.005 250); margin-top: 8px; font-size: 15px; line-height: 1.5; }
+
+  .integration { background: var(--surface-2); }
+  .integration-head { margin-bottom: 80px; max-width: 720px; }
+  .integration-head h2 { margin-bottom: 24px; }
+  .integration-head p  { font-size: 19px; color: var(--muted); }
+
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; right: 0; top: 64px; height: 1px;
+    background: linear-gradient(to right, transparent, var(--border-strong) 8%, var(--border-strong) 92%, transparent);
+  }
+  .step { padding: 32px 24px 0 0; position: relative; }
+  .step .step-num {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 13px; letter-spacing: 0.04em;
+    color: var(--ink); font-weight: 600;
+    position: relative; z-index: 2;
+    margin-bottom: 28px;
+  }
+  .step:nth-child(odd) .step-num { background: var(--ink); color: oklch(98% 0 0); border-color: var(--ink); }
+  .step h4 { margin-bottom: 8px; font-size: 17px; font-weight: 600; color: var(--ink); }
+  .step p { font-size: 14px; line-height: 1.5; color: var(--muted); padding-right: 16px; }
+  .step .step-meta { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+
+  .portfolio-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 64px; gap: 40px; flex-wrap: wrap; }
+  .portfolio-head h2 { max-width: 16ch; }
+  .portfolio-head p  { max-width: 40ch; color: var(--muted); }
+
+  .portfolio-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+  .product {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    transition: transform var(--t-med), box-shadow var(--t-med), border-color var(--t-med);
+    cursor: pointer;
+    display: flex; flex-direction: column;
+    position: relative;
+  }
+  .product:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 60px -30px oklch(20% 0.02 250 / 0.16);
+    border-color: var(--border-strong);
+  }
+  .product .product-canvas {
+    aspect-ratio: 16/11;
+    background: radial-gradient(140% 100% at 30% 20%, oklch(99% 0 0), oklch(95% 0.005 250) 70%);
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .product .product-canvas::after {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, oklch(0% 0 0 / 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0% 0 0 / 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse at 50% 50%, black 30%, transparent 75%);
+  }
+  .product .product-canvas svg { position: relative; z-index: 1; transition: transform var(--t-med); }
+  .product:hover .product-canvas svg { transform: scale(1.06); }
+  .product .product-info { padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 6px; }
+  .product .product-info .meta { color: var(--muted-2); }
+  .product h3 { font-size: 22px; font-weight: 500; color: var(--ink); }
+  .product p { font-size: 14px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+  .product .badge {
+    position: absolute; top: 16px; left: 16px;
+    background: var(--ink); color: oklch(98% 0 0);
+    font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 5px 10px; border-radius: var(--radius-pill);
+    z-index: 2;
+  }
+  .product .arrow-pill {
+    position: absolute; bottom: 24px; right: 24px;
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    transition: background var(--t-fast), color var(--t-fast), transform var(--t-fast);
+  }
+  .product:hover .arrow-pill { background: var(--ink); color: oklch(98% 0 0); transform: translateX(2px); }
+
+  .product.span-12 { grid-column: span 12; }
+  .product.span-8  { grid-column: span 8; }
+  .product.span-6  { grid-column: span 6; }
+  .product.span-4  { grid-column: span 4; }
+  .product.span-3  { grid-column: span 3; }
+
+  .product.feature .product-canvas { aspect-ratio: 16/9; }
+  .product.feature .product-info { padding: 36px 40px 40px; }
+  .product.feature h3 { font-size: 32px; }
+  .product.feature p  { font-size: 16px; max-width: 52ch; }
+
+  .global { background: var(--ink); color: oklch(96% 0 0); padding: 140px 0; position: relative; overflow: hidden; }
+  .global-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 64px; gap: 40px; flex-wrap: wrap; }
+  .global-head h2 { color: oklch(98% 0 0); max-width: 16ch; font-weight: 400; }
+  .global-head h2 em { color: oklch(72% 0.16 255); font-style: italic; }
+  .global-head .eyebrow { color: oklch(72% 0.16 255); }
+  .global-head p { color: oklch(78% 0.012 250); max-width: 38ch; font-size: 17px; }
+
+  .map-wrap { position: relative; aspect-ratio: 16/8; width: 100%; }
+  .map-svg { width: 100%; height: 100%; }
+  .map-svg path { fill: oklch(22% 0.012 250); stroke: oklch(28% 0.012 250); stroke-width: 0.4; }
+  .map-svg path.lit { fill: oklch(32% 0.04 255); }
+  .map-pin {
+    position: absolute;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: oklch(72% 0.16 255);
+    box-shadow: 0 0 0 4px oklch(72% 0.16 255 / 0.18);
+    transform: translate(-50%, -50%);
+  }
+  .map-pin.hub {
+    width: 14px; height: 14px;
+    background: oklch(98% 0 0);
+    box-shadow: 0 0 0 6px oklch(98% 0 0 / 0.18), 0 0 0 14px oklch(72% 0.16 255 / 0.12);
+  }
+  .map-pin .pulse {
+    position: absolute; inset: -3px; border-radius: 50%;
+    border: 1px solid oklch(72% 0.16 255);
+    animation: ring 2.4s ease-out infinite;
+  }
+  @keyframes ring {
+    0%   { transform: scale(1); opacity: 1; }
+    100% { transform: scale(5); opacity: 0; }
+  }
+  .map-label {
+    position: absolute;
+    transform: translate(-50%, calc(-100% - 14px));
+    font-family: var(--font-mono);
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: oklch(94% 0 0);
+    background: oklch(20% 0.012 250);
+    border: 1px solid oklch(30% 0.012 250);
+    padding: 5px 9px; border-radius: 3px;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .map-label::after {
+    content: ''; position: absolute; bottom: -4px; left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 6px; height: 6px;
+    background: oklch(20% 0.012 250);
+    border-right: 1px solid oklch(30% 0.012 250);
+    border-bottom: 1px solid oklch(30% 0.012 250);
+  }
+  .map-label .tag-region { color: oklch(70% 0.04 255); margin-right: 6px; }
+
+  .global-foot {
+    margin-top: 64px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid oklch(26% 0.012 250);
+  }
+  .global-foot .reg {
+    padding: 28px 24px 0 0;
+    border-right: 1px solid oklch(24% 0.012 250);
+  }
+  .global-foot .reg:last-child { border-right: none; }
+  .global-foot .reg .meta { color: oklch(60% 0.04 255); margin-bottom: 12px; }
+  .global-foot .reg .num {
+    font-family: var(--font-display);
+    font-size: 36px; font-weight: 500;
+    color: oklch(98% 0 0);
+    line-height: 1; margin-bottom: 8px;
+  }
+  .global-foot .reg .desc { color: oklch(78% 0.012 250); font-size: 13px; line-height: 1.5; }
+
+  .quote { background: var(--bg); padding: 160px 0; }
+  .quote-inner { max-width: 1080px; margin: 0 auto; padding: 0 var(--gutter); }
+  .quote .eyebrow { margin-bottom: 36px; }
+  .quote q {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 3.6vw, 48px);
+    line-height: 1.18;
+    font-weight: 400;
+    color: var(--ink);
+    quotes: '“' '”';
+    display: block;
+    max-width: 22ch;
+  }
+  .quote q::before { content: open-quote; color: var(--accent); margin-right: -0.05em; }
+  .quote q::after  { content: close-quote; color: var(--accent); }
+  .quote .attrib { margin-top: 56px; display: flex; gap: 16px; align-items: center; }
+  .quote .avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, oklch(80% 0.12 255), oklch(60% 0.18 255));
+    color: oklch(98% 0 0);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 16px; font-weight: 500;
+  }
+  .quote .attrib-text .name { font-weight: 600; color: var(--ink); font-size: 15px; }
+  .quote .attrib-text .role { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  .certs { background: var(--surface-2); }
+  .certs-head { margin-bottom: 64px; max-width: 760px; }
+  .certs-head h2 { margin-bottom: 24px; }
+  .certs-head p  { font-size: 19px; color: var(--muted); }
+
+  .certs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .cert {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-m);
+    padding: 32px 28px;
+    transition: transform var(--t-fast), border-color var(--t-fast);
+  }
+  .cert:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+  .cert .cert-mark {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: oklch(98% 0 0);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+    margin-bottom: 28px;
+  }
+  .cert h4 { font-size: 17px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+  .cert p  { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  .wayfind { background: var(--bg); }
+  .wayfind-head { margin-bottom: 56px; max-width: 720px; }
+  .wayfind-head h2 { margin-bottom: 24px; }
+  .wayfind-head p  { font-size: 19px; color: var(--muted); }
+
+  .wayfind-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .way {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: var(--radius-l);
+    padding: 32px 28px 28px;
+    display: flex; flex-direction: column; gap: 16px;
+    transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+    cursor: pointer; min-height: 280px;
+    position: relative;
+  }
+  .way:hover { background: var(--ink); color: oklch(96% 0 0); border-color: var(--ink); transform: translateY(-3px); }
+  .way:hover h4 { color: oklch(98% 0 0); }
+  .way:hover .way-arrow { background: var(--accent); color: oklch(98% 0 0); border-color: var(--accent); }
+  .way:hover .way-icon { background: oklch(28% 0.012 250); border-color: oklch(36% 0.012 250); }
+  .way:hover .meta { color: oklch(78% 0.16 255); }
+  .way:hover p { color: oklch(82% 0.012 250); }
+
+  .way-icon {
+    width: 44px; height: 44px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all var(--t-fast);
+  }
+  .way h4 { font-size: 19px; font-weight: 600; color: var(--ink); margin-top: 8px; }
+  .way p { font-size: 14px; color: var(--muted); line-height: 1.5; flex: 1; }
+  .way-arrow {
+    align-self: flex-start;
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--ink);
+    transition: all var(--t-fast);
+  }
+
+  .cta { background: var(--bg); padding: 60px 0 140px; }
+  .cta-card {
+    background: var(--ink);
+    color: oklch(96% 0 0);
+    border-radius: var(--radius-l);
+    padding: 80px 64px;
+    display: grid; grid-template-columns: 1.1fr 1fr;
+    gap: 60px; align-items: end;
+    position: relative; overflow: hidden;
+  }
+  .cta-card::before {
+    content: ''; position: absolute;
+    right: -10%; top: -40%;
+    width: 540px; height: 540px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, oklch(56% 0.18 255 / 0.5), transparent 60%);
+    filter: blur(20px);
+  }
+  .cta-card h2 { color: oklch(98% 0 0); max-width: 16ch; font-weight: 400; position: relative; }
+  .cta-card .eyebrow { color: oklch(78% 0.16 255); margin-bottom: 24px; }
+  .cta-card .lede { color: oklch(78% 0.012 250); position: relative; }
+  .cta-card .right-actions { display: flex; flex-direction: column; gap: 16px; position: relative; }
+  .cta-card .btn-primary { background: oklch(98% 0 0); color: var(--ink); }
+  .cta-card .btn-primary:hover { background: var(--accent); color: oklch(98% 0 0); }
+  .cta-card .btn-ghost { color: oklch(96% 0 0); border-color: oklch(40% 0.012 250); }
+  .cta-card .btn-ghost:hover { border-color: oklch(80% 0 0); background: transparent; }
+
+  footer { background: var(--bg); border-top: 1px solid var(--border); padding: 80px 0 40px; }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(4, 1fr);
+    gap: 48px;
+    padding-bottom: 64px;
+    border-bottom: 1px solid var(--border);
+  }
+  .footer-brand .brand { font-size: 18px; margin-bottom: 20px; }
+  .footer-brand p { font-size: 14px; color: var(--muted); line-height: 1.6; max-width: 32ch; }
+  .footer-col h5 {
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--muted); font-weight: 500;
+    margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-col a { font-size: 14px; color: var(--fg-soft); transition: color var(--t-fast); }
+  .footer-col a:hover { color: var(--ink); }
+  .footer-bottom {
+    margin-top: 32px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: var(--muted-2);
+    flex-wrap: wrap; gap: 20px;
+  }
+  .footer-bottom .legal { display: flex; gap: 24px; }
+  .footer-bottom .legal a { color: var(--muted-2); }
+  .footer-bottom .legal a:hover { color: var(--ink); }
+
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity var(--t-slow), transform var(--t-slow);
+  }
+  [data-reveal].in { opacity: 1; transform: translateY(0); }
+  [data-reveal][data-delay="1"] { transition-delay: 80ms; }
+  [data-reveal][data-delay="2"] { transition-delay: 160ms; }
+  [data-reveal][data-delay="3"] { transition-delay: 240ms; }
+  [data-reveal][data-delay="4"] { transition-delay: 320ms; }
+
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+    .hero-visual { aspect-ratio: 4/4; }
+    .stats-grid, .timeline, .certs-grid, .wayfind-grid, .global-foot { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2) { border-right: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .cta-card { grid-template-columns: 1fr; padding: 48px 32px; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 640px) {
+    h1 { font-size: 48px; }
+    .stats-grid, .timeline, .certs-grid, .wayfind-grid, .global-foot { grid-template-columns: 1fr; }
+    .stat, .global-foot .reg { border-right: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#" aria-label="Disposafe">
+      <img class="brand-logo" src="morjwcwx-120116_0_202208020729046701818_400.png" alt="Disposafe" />
+    </a>
+    <div class="nav-links">
+      <a href="#portfolio">Portfolio</a>
+      <a href="#manufacturing">Manufacturing</a>
+      <a href="#global">Global</a>
+      <a href="#trust">Compliance</a>
+      <a href="#wayfind">Partners</a>
+    </div>
+    <a href="#cta" class="nav-cta">Request samples →</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container wide">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <span class="eyebrow" data-reveal>Vertically integrated since 1997</span>
+        <h1 data-reveal data-delay="1">
+          Engineered<br>in&nbsp;a&nbsp;single&nbsp;facility.<br>
+          <em>Trusted in 100&thinsp;+&nbsp;countries.</em>
+        </h1>
+        <p class="lede" data-reveal data-delay="2">
+          Disposafe designs, moulds, assembles, and sterilises every disposable medical device under one roof in Faridabad, India — so the chain of custody, quality, and accountability never leaves our hands.
+        </p>
+        <div class="hero-actions" data-reveal data-delay="3">
+          <a href="#portfolio" class="btn btn-primary">
+            Explore the portfolio
+            <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#cta" class="btn btn-ghost">Talk to procurement</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" data-reveal data-delay="2">
+        <svg class="syringe" viewBox="0 0 200 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="barrel" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#fafafc"/>
+              <stop offset="0.45" stop-color="#ffffff"/>
+              <stop offset="1" stop-color="#cdd2db"/>
+            </linearGradient>
+            <linearGradient id="plunger" x1="0" x2="1">
+              <stop offset="0" stop-color="#1c2233"/>
+              <stop offset="1" stop-color="#3b4253"/>
+            </linearGradient>
+            <linearGradient id="needle" x1="0" x2="1">
+              <stop offset="0" stop-color="#7a8294"/>
+              <stop offset="1" stop-color="#c8ccd6"/>
+            </linearGradient>
+          </defs>
+          <rect x="96" y="0" width="8" height="74" fill="url(#needle)" rx="1"/>
+          <path d="M84 74 L116 74 L112 92 L88 92 Z" fill="#272d3d"/>
+          <rect x="60" y="92" width="80" height="180" rx="6" fill="url(#barrel)" stroke="#a0a6b3" stroke-width="0.8"/>
+          <rect x="64" y="120" width="72" height="120" rx="3" fill="oklch(82% 0.10 255 / 0.5)"/>
+          <rect x="64" y="120" width="72" height="6" fill="oklch(72% 0.14 255 / 0.6)"/>
+          <g stroke="#9097a4" stroke-width="0.6">
+            <line x1="60" y1="130" x2="68" y2="130"/>
+            <line x1="60" y1="150" x2="74" y2="150"/>
+            <line x1="60" y1="170" x2="68" y2="170"/>
+            <line x1="60" y1="190" x2="74" y2="190"/>
+            <line x1="60" y1="210" x2="68" y2="210"/>
+            <line x1="60" y1="230" x2="74" y2="230"/>
+            <line x1="60" y1="250" x2="68" y2="250"/>
+          </g>
+          <rect x="40" y="270" width="120" height="10" rx="2" fill="#e3e6ec" stroke="#a0a6b3" stroke-width="0.6"/>
+          <rect x="92" y="280" width="16" height="60" fill="url(#plunger)"/>
+          <rect x="80" y="338" width="40" height="8" rx="2" fill="#1c2233"/>
+          <rect x="64" y="96" width="6" height="170" rx="3" fill="oklch(100% 0 0 / 0.6)"/>
+        </svg>
+
+        <div class="hero-callout top">
+          <div class="callout-title">Sterility Assurance</div>
+          <div class="callout-value">SAL 10⁻⁶</div>
+          <div class="callout-meta">EO sterilised · Validated batch</div>
+        </div>
+        <div class="hero-callout bottom">
+          <div class="callout-title">Bore precision</div>
+          <div class="callout-value">±0.012 mm</div>
+          <div class="callout-meta">In-house metrology lab</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-marquee">
+      <div class="marquee" aria-hidden="true">
+        <span><span class="dot"></span>US FDA 510(k)</span>
+        <span><span class="dot"></span>CE 0123 (TÜV SÜD)</span>
+        <span><span class="dot"></span>ISO 13485:2016</span>
+        <span><span class="dot"></span>WHO-GMP</span>
+        <span><span class="dot"></span>Health Canada MDEL</span>
+        <span><span class="dot"></span>TGA Australia</span>
+        <span><span class="dot"></span>ANVISA Brazil</span>
+        <span><span class="dot"></span>NMPA China</span>
+        <span><span class="dot"></span>US FDA 510(k)</span>
+        <span><span class="dot"></span>CE 0123 (TÜV SÜD)</span>
+        <span><span class="dot"></span>ISO 13485:2016</span>
+        <span><span class="dot"></span>WHO-GMP</span>
+        <span><span class="dot"></span>Health Canada MDEL</span>
+        <span><span class="dot"></span>TGA Australia</span>
+        <span><span class="dot"></span>ANVISA Brazil</span>
+        <span><span class="dot"></span>NMPA China</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section stats">
+  <div class="container wide">
+    <div class="stats-head">
+      <h2 data-reveal>Built for the world's most demanding healthcare systems.</h2>
+      <p data-reveal data-delay="1">Twenty-eight years of in-house manufacturing — measured not in marketing claims, but in audits passed, devices shipped, and clinicians who specify Disposafe by name.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat" data-reveal>
+        <div class="meta">Reach</div>
+        <div class="figure">102<span class="unit">countries</span></div>
+        <div class="label">Active distribution agreements across six continents.</div>
+      </div>
+      <div class="stat" data-reveal data-delay="1">
+        <div class="meta">Throughput</div>
+        <div class="figure">1.4B<span class="unit">units / yr</span></div>
+        <div class="label">Annual production capacity across vascular, infusion, and surgical lines.</div>
+      </div>
+      <div class="stat" data-reveal data-delay="2">
+        <div class="meta">Footprint</div>
+        <div class="figure">280k<span class="unit">sq ft</span></div>
+        <div class="label">Class 100,000 cleanroom manufacturing in Faridabad, India.</div>
+      </div>
+      <div class="stat" data-reveal data-delay="3">
+        <div class="meta">Verified</div>
+        <div class="figure">17<span class="unit">regulators</span></div>
+        <div class="label">Active product registrations including US FDA, CE, NMPA, ANVISA, TGA.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="manifesto">
+  <div class="container">
+    <span class="eyebrow no-rule" style="color: oklch(78% 0.16 255); margin-bottom: 32px; display: inline-block;" data-reveal>Our manifesto</span>
+    <h2 data-reveal data-delay="1">
+      In medicine, the supplier <em>is</em> the safety net.
+      We refuse to outsource that responsibility.
+    </h2>
+    <div class="manifesto-foot">
+      <div class="col" data-reveal>
+        <div class="meta">No third-party moulding</div>
+        <p>Every polymer component is moulded on Disposafe presses by Disposafe operators — never sub-contracted, never repackaged.</p>
+      </div>
+      <div class="col" data-reveal data-delay="1">
+        <div class="meta">No anonymous batches</div>
+        <p>Every device traces back to operator, machine, raw-material lot, and sterilisation cycle — recallable in under four hours.</p>
+      </div>
+      <div class="col" data-reveal data-delay="2">
+        <div class="meta">No quality compromise for cost</div>
+        <p>Engineering decisions begin with clinical outcome and end with cost — never the other way around.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section integration" id="manufacturing">
+  <div class="container wide">
+    <div class="integration-head">
+      <span class="eyebrow" data-reveal>Vertical Integration</span>
+      <h2 data-reveal data-delay="1" style="margin-top: 24px;">Five disciplines.<br>One facility. One accountability chain.</h2>
+      <p data-reveal data-delay="2" style="margin-top: 24px;">From the medical-grade resin entering our gates to the sterile, palletised case leaving them — every step happens within 280,000 square feet of controlled environment in Faridabad. No outsourcing. No surprises.</p>
+    </div>
+    <div class="timeline">
+      <div class="step" data-reveal>
+        <div class="step-num">01</div>
+        <div class="step-meta">Design</div>
+        <h4>R&amp;D and tooling</h4>
+        <p>In-house industrial designers and biomedical engineers prototype, test, and own the master tooling for every product.</p>
+      </div>
+      <div class="step" data-reveal data-delay="1">
+        <div class="step-num">02</div>
+        <div class="step-meta">Mould</div>
+        <h4>Polymer injection</h4>
+        <p>112 high-tonnage presses run medical-grade PVC, PP, and HDPE under continuous SPC monitoring.</p>
+      </div>
+      <div class="step" data-reveal data-delay="2">
+        <div class="step-num">03</div>
+        <div class="step-meta">Assemble</div>
+        <h4>Cleanroom assembly</h4>
+        <p>ISO Class 8 cleanrooms with semi-automated lines reduce particulate contamination by an order of magnitude.</p>
+      </div>
+      <div class="step" data-reveal data-delay="3">
+        <div class="step-num">04</div>
+        <div class="step-meta">Sterilise</div>
+        <h4>EO &amp; gamma validated</h4>
+        <p>On-site ethylene oxide chambers with biological indicator validation — SAL 10⁻⁶ on every released lot.</p>
+      </div>
+      <div class="step" data-reveal data-delay="4">
+        <div class="step-num">05</div>
+        <div class="step-meta">Release</div>
+        <h4>Lot-level traceability</h4>
+        <p>Each batch carries a unique identifier linking back to operator, machine, resin lot, and cycle parameters.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="portfolio">
+  <div class="container wide">
+    <div class="portfolio-head">
+      <div>
+        <span class="eyebrow" data-reveal>The Portfolio</span>
+        <h2 data-reveal data-delay="1" style="margin-top: 24px;">Every category. <br>Built to a single standard.</h2>
+      </div>
+      <p data-reveal data-delay="2">More than 180 SKUs across vascular access, infusion therapy, surgical, urology, anaesthesia, and respiratory — all manufactured to the same in-house specification and audit trail.</p>
+    </div>
+
+    <div class="portfolio-grid">
+      <div class="product feature span-8" data-reveal>
+        <div class="product-canvas">
+          <span class="badge">Flagship · Disposeal+</span>
+          <svg width="280" height="160" viewBox="0 0 280 160" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="fa" x1="0" x2="1"><stop offset="0" stop-color="#f5f6f9"/><stop offset="1" stop-color="#dde1e9"/></linearGradient>
+            </defs>
+            <rect x="20" y="60" width="120" height="40" rx="6" fill="url(#fa)" stroke="#9aa1ad" stroke-width="0.8"/>
+            <rect x="22" y="62" width="116" height="6" rx="3" fill="oklch(100% 0 0 / 0.7)"/>
+            <path d="M50 60 L70 38 L90 60 Z" fill="oklch(72% 0.16 255 / 0.85)"/>
+            <path d="M50 100 L70 122 L90 100 Z" fill="oklch(72% 0.16 255 / 0.85)"/>
+            <rect x="140" y="54" width="80" height="52" rx="6" fill="oklch(96% 0.005 250)" stroke="#1c2233" stroke-width="1"/>
+            <rect x="148" y="74" width="64" height="14" rx="2" fill="#e0e3ea"/>
+            <text x="180" y="84" text-anchor="middle" fill="#3b4253" font-family="ui-monospace" font-size="9" font-weight="600">SAFETY LOCK</text>
+            <rect x="220" y="76" width="40" height="6" fill="#a0a6b3"/>
+            <path d="M260 76 L268 79 L260 82 Z" fill="#1c2233"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <span class="meta">Vascular access · Featured</span>
+          <h3>Disposeal+ Safety IV Cannula</h3>
+          <p>Passive, automatic needle-shielding cannula engineered to eliminate needlestick injuries and reduce blood exposure across emergency, oncology, and ICU settings.</p>
+          <a class="arrow-pill" href="#" aria-label="Open product"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product span-4" data-reveal data-delay="1">
+        <div class="product-canvas">
+          <svg width="120" height="160" viewBox="0 0 120 160" fill="none" aria-hidden="true">
+            <path d="M30 20 H90 L96 30 V130 Q60 150 24 130 V30 Z" fill="oklch(94% 0.02 255)" stroke="#9aa1ad"/>
+            <rect x="50" y="10" width="20" height="14" rx="3" fill="#cdd2db"/>
+            <path d="M60 130 V152" stroke="#3b4253" stroke-width="2"/>
+            <text x="60" y="84" text-anchor="middle" fill="#3b4253" font-family="ui-monospace" font-size="11" font-weight="600">500 mL</text>
+            <rect x="55" y="138" width="10" height="14" rx="2" fill="#e0e3ea" stroke="#9aa1ad"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <span class="meta">Infusion Therapy</span>
+          <h3>Infusion Sets</h3>
+          <p>Calibrated drip chambers, 18 set configurations, latex-free.</p>
+          <a class="arrow-pill" href="#"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product span-4" data-reveal>
+        <div class="product-canvas">
+          <svg width="160" height="120" viewBox="0 0 160 120" fill="none" aria-hidden="true">
+            <path d="M20 90 L120 50 L138 56 L36 96 Z" fill="oklch(94% 0.005 250)" stroke="#9aa1ad"/>
+            <path d="M20 90 L120 50" stroke="#1c2233" stroke-width="1.4"/>
+            <rect x="34" y="92" width="100" height="14" rx="3" fill="#1c2233"/>
+            <rect x="34" y="98" width="100" height="2" fill="#3b4253"/>
+            <text x="84" y="105" fill="#cdd2db" font-family="ui-monospace" font-size="8">DISPOSAFE · #11</text>
+          </svg>
+        </div>
+        <div class="product-info">
+          <span class="meta">Surgical</span>
+          <h3>Surgical Blades</h3>
+          <p>Carbon-steel and stainless lines, individually foil-sealed.</p>
+          <a class="arrow-pill" href="#"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product span-4" data-reveal data-delay="1">
+        <div class="product-canvas">
+          <svg width="160" height="120" viewBox="0 0 160 120" fill="none" aria-hidden="true">
+            <circle cx="80" cy="60" r="38" stroke="oklch(72% 0.16 255 / 0.85)" stroke-width="6" fill="none"/>
+            <circle cx="80" cy="60" r="22" stroke="oklch(72% 0.16 255 / 0.55)" stroke-width="6" fill="none"/>
+            <rect x="118" y="56" width="36" height="8" rx="2" fill="#cdd2db"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <span class="meta">Urology</span>
+          <h3>Foley Catheters</h3>
+          <p>2-way and 3-way silicone-coated latex, sizes 8 Fr–24 Fr.</p>
+          <a class="arrow-pill" href="#"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product span-4" data-reveal data-delay="2">
+        <div class="product-canvas">
+          <svg width="140" height="140" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+            <path d="M70 30 C30 30 24 70 30 100 C40 130 100 130 110 100 C116 70 110 30 70 30 Z" fill="oklch(96% 0.005 250)" stroke="#9aa1ad"/>
+            <ellipse cx="70" cy="92" rx="20" ry="8" fill="#cdd2db"/>
+            <path d="M50 92 H30" stroke="#3b4253" stroke-width="2"/>
+            <path d="M90 92 H110" stroke="#3b4253" stroke-width="2"/>
+            <path d="M58 60 H82" stroke="oklch(72% 0.16 255)" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <span class="meta">Anaesthesia</span>
+          <h3>Anaesthesia Masks</h3>
+          <p>Adult to neonatal sizes, transparent shells, soft inflatable cuffs.</p>
+          <a class="arrow-pill" href="#"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product span-4" data-reveal data-delay="3">
+        <div class="product-canvas">
+          <svg width="160" height="120" viewBox="0 0 160 120" fill="none" aria-hidden="true">
+            <path d="M20 60 Q40 60 60 50 Q80 40 110 40 H140 V80 H110 Q80 80 60 70 Q40 60 20 60 Z" fill="oklch(96% 0.005 250)" stroke="#9aa1ad"/>
+            <ellipse cx="92" cy="60" rx="28" ry="14" fill="oklch(72% 0.16 255 / 0.4)" stroke="oklch(72% 0.16 255)"/>
+            <text x="92" y="63" text-anchor="middle" fill="#1c2233" font-family="ui-monospace" font-size="9" font-weight="600">CUFF 7.5</text>
+          </svg>
+        </div>
+        <div class="product-info">
+          <span class="meta">Respiratory</span>
+          <h3>Endotracheal Tubes</h3>
+          <p>Cuffed and uncuffed PVC, Murphy eye, radiopaque line.</p>
+          <a class="arrow-pill" href="#"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+
+      <div class="product span-12" data-reveal style="background: var(--ink); color: oklch(96% 0 0); border-color: var(--ink); padding: 36px 40px; flex-direction: row; align-items: center; justify-content: space-between; min-height: 96px;">
+        <div>
+          <span class="meta" style="color: oklch(78% 0.16 255);">180+ SKUs</span>
+          <h3 style="color: oklch(98% 0 0); margin-top: 6px; font-size: 22px;">Looking for a specific configuration? Our catalogue covers six clinical categories and ships ex-Faridabad.</h3>
+        </div>
+        <a href="#cta" class="btn" style="background: oklch(98% 0 0); color: var(--ink); flex-shrink:0;">Request the full catalogue
+          <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="global" id="global">
+  <div class="container wide">
+    <div class="global-head">
+      <div>
+        <span class="eyebrow" data-reveal>Presence without borders</span>
+        <h2 data-reveal data-delay="1" style="margin-top: 24px;">One facility.<br><em>One hundred and two destinations.</em></h2>
+      </div>
+      <p data-reveal data-delay="2">From municipal hospitals in São Paulo to teaching hospitals in Singapore — Disposafe devices arrive validated, registered, and on schedule. The map below highlights our most active export corridors.</p>
+    </div>
+
+    <div class="map-wrap" data-reveal>
+      <svg class="map-svg" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <path d="M80 90 L260 70 L290 100 L300 150 L260 210 L240 240 L210 260 L180 250 L150 230 L120 200 L90 170 L70 130 Z" class="lit"/>
+        <path d="M210 260 L260 270 L280 320 L260 380 L230 430 L210 450 L190 430 L200 380 L210 320 Z" class="lit"/>
+        <path d="M460 100 L560 90 L590 110 L600 150 L580 180 L540 190 L500 180 L470 160 L450 130 Z" class="lit"/>
+        <path d="M470 200 L560 190 L600 220 L610 290 L590 340 L560 380 L520 380 L490 340 L470 280 Z" class="lit"/>
+        <path d="M610 180 L660 170 L680 200 L670 230 L640 240 L610 220 Z" class="lit"/>
+        <path d="M680 200 L740 200 L760 240 L740 290 L710 290 L690 250 Z" class="lit" style="fill: oklch(56% 0.18 255);"/>
+        <path d="M760 130 L860 110 L890 130 L900 170 L880 210 L850 220 L810 210 L780 190 Z" class="lit"/>
+        <path d="M780 240 L840 240 L860 270 L850 290 L820 290 L790 270 Z" class="lit"/>
+        <path d="M820 360 L900 350 L920 380 L910 410 L860 420 L820 400 Z" class="lit"/>
+      </svg>
+
+      <div class="map-pin hub" style="top: 50%; left: 71%;"><span class="pulse"></span></div>
+      <div class="map-label" style="top: 50%; left: 71%;"><span class="tag-region">HQ</span>Faridabad, India</div>
+
+      <div class="map-pin" style="top: 33%; left: 18%;"></div>
+      <div class="map-label" style="top: 33%; left: 18%;"><span class="tag-region">NA</span>USA · Canada</div>
+
+      <div class="map-pin" style="top: 72%; left: 23%;"></div>
+      <div class="map-label" style="top: 72%; left: 23%;"><span class="tag-region">SA</span>Brazil</div>
+
+      <div class="map-pin" style="top: 28%; left: 53%;"></div>
+      <div class="map-label" style="top: 28%; left: 53%;"><span class="tag-region">EU</span>Germany · UK · France</div>
+
+      <div class="map-pin" style="top: 60%; left: 55%;"></div>
+      <div class="map-label" style="top: 60%; left: 55%;"><span class="tag-region">AF</span>Nigeria · Kenya</div>
+
+      <div class="map-pin" style="top: 41%; left: 65%;"></div>
+      <div class="map-label" style="top: 41%; left: 65%;"><span class="tag-region">ME</span>UAE · Saudi Arabia</div>
+
+      <div class="map-pin" style="top: 32%; left: 84%;"></div>
+      <div class="map-label" style="top: 32%; left: 84%;"><span class="tag-region">EA</span>Japan · S. Korea</div>
+
+      <div class="map-pin" style="top: 80%; left: 87%;"></div>
+      <div class="map-label" style="top: 80%; left: 87%;"><span class="tag-region">OC</span>Australia</div>
+    </div>
+
+    <div class="global-foot">
+      <div class="reg" data-reveal>
+        <div class="meta">Americas</div>
+        <div class="num">21</div>
+        <div class="desc">From the United States to Argentina — including 510(k)-cleared product registrations.</div>
+      </div>
+      <div class="reg" data-reveal data-delay="1">
+        <div class="meta">EMEA</div>
+        <div class="num">38</div>
+        <div class="desc">CE-marked devices serving public and private health systems across Europe, the Middle East, and Africa.</div>
+      </div>
+      <div class="reg" data-reveal data-delay="2">
+        <div class="meta">Asia-Pacific</div>
+        <div class="num">29</div>
+        <div class="desc">Active distribution from South Korea and Japan through ASEAN and Oceania.</div>
+      </div>
+      <div class="reg" data-reveal data-delay="3">
+        <div class="meta">Domestic</div>
+        <div class="num">14</div>
+        <div class="desc">India: 14,000+ hospitals served — empanelled with central and state procurement bodies.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="quote-inner">
+    <span class="eyebrow" data-reveal>Clinical perspective</span>
+    <q data-reveal data-delay="1">When you've spent twenty years specifying disposables, you stop reading the brochure and start reading the audit trail. Disposafe was the first Indian manufacturer whose audit trail I could close my eyes during.</q>
+    <div class="attrib" data-reveal data-delay="2">
+      <div class="avatar">DS</div>
+      <div class="attrib-text">
+        <div class="name">Dr. Sunita Rai, MD, FACP</div>
+        <div class="role">Director of Medical Procurement · Tertiary care network · Singapore</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section certs" id="trust">
+  <div class="container wide">
+    <div class="certs-head">
+      <span class="eyebrow" data-reveal>Compliance &amp; Standards</span>
+      <h2 data-reveal data-delay="1" style="margin-top: 24px;">Certified by the regulators clinicians actually trust.</h2>
+      <p data-reveal data-delay="2">Disposafe's quality management system is audited annually against the most stringent global standards — and our products carry the registrations to ship anywhere they're needed.</p>
+    </div>
+    <div class="certs-grid">
+      <div class="cert" data-reveal>
+        <div class="cert-mark">FDA</div>
+        <h4>US FDA 510(k)</h4>
+        <p>Substantial-equivalence clearance for vascular access and infusion devices in the US market.</p>
+      </div>
+      <div class="cert" data-reveal data-delay="1">
+        <div class="cert-mark">CE</div>
+        <h4>CE Marking · MDR</h4>
+        <p>Notified body 0123 (TÜV SÜD). Medical Device Regulation 2017/745 compliance.</p>
+      </div>
+      <div class="cert" data-reveal data-delay="2">
+        <div class="cert-mark">ISO</div>
+        <h4>ISO 13485:2016</h4>
+        <p>Quality management for medical devices — third-party certified, recertified annually.</p>
+      </div>
+      <div class="cert" data-reveal data-delay="3">
+        <div class="cert-mark">WHO</div>
+        <h4>WHO-GMP</h4>
+        <p>Good Manufacturing Practice certification recognised by global procurement agencies.</p>
+      </div>
+      <div class="cert" data-reveal>
+        <div class="cert-mark">HC</div>
+        <h4>Health Canada MDEL</h4>
+        <p>Licensed Medical Device Establishment for sale and distribution into Canada.</p>
+      </div>
+      <div class="cert" data-reveal data-delay="1">
+        <div class="cert-mark">TGA</div>
+        <h4>TGA Australia</h4>
+        <p>Therapeutic Goods Administration ARTG-listed product portfolio.</p>
+      </div>
+      <div class="cert" data-reveal data-delay="2">
+        <div class="cert-mark">ANV</div>
+        <h4>ANVISA Brazil</h4>
+        <p>Cleared for distribution by Agência Nacional de Vigilância Sanitária.</p>
+      </div>
+      <div class="cert" data-reveal data-delay="3">
+        <div class="cert-mark">14k</div>
+        <h4>ISO 14001:2015</h4>
+        <p>Environmental management — measured, audited, continually improved.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section wayfind" id="wayfind">
+  <div class="container wide">
+    <div class="wayfind-head">
+      <span class="eyebrow" data-reveal>Find your path</span>
+      <h2 data-reveal data-delay="1" style="margin-top: 24px;">Tell us who you are.<br>We'll route you to the right team.</h2>
+      <p data-reveal data-delay="2">Disposafe serves four distinct partner segments — each with its own intake, paperwork, and pace. Pick the one that fits, and we'll skip the wayfinding for you.</p>
+    </div>
+    <div class="wayfind-grid">
+      <a href="#cta" class="way" data-reveal>
+        <div class="way-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="6" width="14" height="9" rx="1.4" stroke="currentColor" stroke-width="1.4"/><path d="M3 9h14M7 6V4h6v2" stroke="currentColor" stroke-width="1.4"/></svg>
+        </div>
+        <span class="meta">For Distributors</span>
+        <h4>Become a partner</h4>
+        <p>Exclusive territories, registered product dossiers, co-branded marketing support.</p>
+        <div class="way-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </a>
+      <a href="#cta" class="way" data-reveal data-delay="1">
+        <div class="way-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.4"/></svg>
+        </div>
+        <span class="meta">For Hospital Procurement</span>
+        <h4>Request samples &amp; quote</h4>
+        <p>Direct supply for tier-1 hospitals, IDNs, and central procurement bodies.</p>
+        <div class="way-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </a>
+      <a href="#cta" class="way" data-reveal data-delay="2">
+        <div class="way-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 17V8l5-4 5 4v9M8 17v-5h4v5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="meta">For Public Health Agencies</span>
+        <h4>Tender support</h4>
+        <p>Pre-qualified for WHO, UNICEF, and government tenders. Documentation desk on call.</p>
+        <div class="way-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </a>
+      <a href="#cta" class="way" data-reveal data-delay="3">
+        <div class="way-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 4l1.8 4 4.2.6-3 3 .8 4.4L10 14l-3.8 2 .8-4.4-3-3 4.2-.6L10 4Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="meta">For OEM &amp; Private Label</span>
+        <h4>Co-manufacture with us</h4>
+        <p>Bring your specification, leverage our cleanrooms, regulatory pathway, and tooling.</p>
+        <div class="way-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="cta">
+  <div class="container wide">
+    <div class="cta-card">
+      <div>
+        <span class="eyebrow no-rule">Begin a conversation</span>
+        <h2>Engineered devices.<br>Honest paperwork.<br>Predictable supply.</h2>
+      </div>
+      <div>
+        <p class="lede" style="margin-bottom: 32px;">Whether you need a single sample for evaluation or a multi-year tender response, our procurement team responds within one business day.</p>
+        <div class="right-actions">
+          <a href="#" class="btn btn-primary">Request samples
+            <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#" class="btn btn-ghost">Download capability deck (PDF, 4.2 MB)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container wide">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#" aria-label="Disposafe" style="margin-bottom: 24px;">
+          <img class="brand-logo lg" src="morjwcwx-120116_0_202208020729046701818_400.png" alt="Disposafe" />
+        </a>
+        <p>A vertically integrated medical device manufacturer headquartered in Faridabad, India. Engineering trust into every disposable, since 1997.</p>
+        <p style="margin-top: 16px; font-style: italic; color: var(--accent); font-size: 13px;">We Touch Lives.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Portfolio</h5>
+        <ul>
+          <li><a href="#">Vascular access</a></li>
+          <li><a href="#">Infusion therapy</a></li>
+          <li><a href="#">Surgical disposables</a></li>
+          <li><a href="#">Anaesthesia &amp; respiratory</a></li>
+          <li><a href="#">Urology</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About Disposafe</a></li>
+          <li><a href="#">Manufacturing facility</a></li>
+          <li><a href="#">Leadership</a></li>
+          <li><a href="#">Newsroom</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Compliance</h5>
+        <ul>
+          <li><a href="#">Certifications</a></li>
+          <li><a href="#">Quality policy</a></li>
+          <li><a href="#">Regulatory dossiers</a></li>
+          <li><a href="#">ESG report 2025</a></li>
+          <li><a href="#">Recall procedure</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Partners</h5>
+        <ul>
+          <li><a href="#">Become a distributor</a></li>
+          <li><a href="#">Hospital procurement</a></li>
+          <li><a href="#">Tender desk</a></li>
+          <li><a href="#">OEM enquiries</a></li>
+          <li><a href="#">Investor relations</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Disposafe Health Pvt. Ltd. · Plot 22, Sector 6, Faridabad, Haryana 121006, India</span>
+      <div class="legal">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookie preferences</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    }
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
